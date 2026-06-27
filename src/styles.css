@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  /* Accent & brand */
+  --color-accent: oklch(62% 0.19 264);
+  --color-accent-hover: oklch(66% 0.19 264);
+  --color-support-green: oklch(68% 0.17 148);
+
+  /* Text colors */
+  --color-strong: oklch(97% 0 0);
+  --color-secondary: oklch(65% 0 0);
+
+  /* Surface / control colors */
+  --color-control: oklch(20% 0 0 / 0.6);
+  --color-separator: oklch(100% 0 0 / 0.1);
+  --color-panel: oklch(14% 0 0);
+  --color-sidebar-bg: oklch(13% 0 0);
+
+  /* Border radius scale */
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-panel: 16px;
+
+  /* Font size */
+  --text-small: 0.75rem;
+  --text-small--line-height: 1.25rem;
+}
+
+/* Light mode overrides */
+:root:not(.dark) {
+  --color-strong: oklch(12% 0 0);
+  --color-secondary: oklch(42% 0 0);
+  --color-control: oklch(95% 0 0 / 0.8);
+  --color-separator: oklch(0% 0 0 / 0.1);
+  --color-panel: oklch(97% 0 0);
+  --color-sidebar-bg: oklch(95% 0 0);
+}
+
+/* Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: oklch(11% 0 0);
+  color: var(--color-strong);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root:not(.dark) body {
+  background: oklch(96% 0 0);
+}
+
+/* Dotted backdrop for the live preview stage */
+.motion-stage {
+  background-image: radial-gradient(
+    var(--color-separator, rgba(128, 128, 128, 0.18)) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+/* Drag region (no-op in browser) */
+.drag-region {
+  -webkit-app-region: no-drag;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-separator);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(100% 0 0 / 0.2);
+}
+
+/* Radix Select portal */
+[data-radix-popper-content-wrapper] {
+  z-index: 100 !important;
+}
